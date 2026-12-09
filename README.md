@@ -1,8 +1,8 @@
 # 🧠 MindPulse — Student Mental Health Prediction System
 
-\<p align="center">   \<strong>A Machine Learning-Based Mental Health Score Prediction System\</strong> \</p>
+A Machine Learning-Based Mental Health Score Prediction System
 
-\<p align="center">   \<a href="[https://mental-health-prediction-1-vie2.onrender.com](https://mental-health-prediction-1-vie2.onrender.com)">     🚀 Live Demo   \</a> \</p>
+Live Demo href="[https://mental-health-prediction-1-vie2.onrender.com](https://mental-health-prediction-)
 
 ---
 
@@ -174,10 +174,7 @@ Computer Science Student | Machine Learning | Artificial Intelligence | Data Sci
 
 ---
 
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving it a star!
-\</p>
+⭐ If you find this project interesting, consider giving it a star!
 
-\<p align="center">
-&#x20; Built with ❤️ using Machine Learning and Python.
-\</p>
+
+Built with ❤️ using Machine Learning and Python.
