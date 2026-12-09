@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindPulse | Student Mental Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas><svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H180l16-8 14 8h60l14 0 10-46 18 100 14-70 10 16h80l16-8 14 8h160l14 0 10-46 18 100 14-70 10 16h160l16-8 14 8h140"/></svg><div class="grid" aria-hidden="true"></div><i class="orb o1" aria-hidden="true"></i><i class="orb o2" aria-hidden="true"></i>
+
+<header class="top">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><b>MindPulse</b></div>
+  <div class="api" id="apiStatus" role="status"><i></i><span id="apiText">Checking API…</span></div>
+</header>
+
+<main class="wrap">
+  <section class="intro enter">
+    <span class="tag mono"><i></i>ML powered · Live prediction</span>
+    <h1>MINDPULSE</h1>
+    <h2 class="sub">Student Mental Wellness</h2>
+    <p>A Machine Learning-Based Student Mental Health Score Prediction System</p>
+  </section>
+  <div class="marquee enter" style="--d:.15s" aria-hidden="true"><div><span>Screen time</span><span>Sleep</span><span>Stress</span><span>Study hours</span><span>Activity</span><span>Unlocks</span><span>Platform</span><span>Screen time</span><span>Sleep</span><span>Stress</span><span>Study hours</span><span>Activity</span><span>Unlocks</span><span>Platform</span></div></div>
+
+  <div class="layout">
+    <form id="form" novalidate class="enter" style="--d:.1s">
+      <div class="prog"><div class="bar"><i id="progBar"></i></div><span class="mono" id="progText">0 / 12</span></div>
+      <div id="alertBox" class="alert" role="alert" hidden></div>
+
+      <fieldset class="card">
+        <legend><span class="mono">01</span>Profile</legend>
+        <div class="fields">
+          <label class="f"><span>Age</span><input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="20"><small>10 to 100</small><em class="err"></em></label>
+          <label class="f"><span>Gender</span><select id="gender" name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select><small>As in the dataset</small><em class="err"></em></label>
+          <label class="f wide"><span>Country</span><input list="countries" id="country" name="country" placeholder="India" autocomplete="off"><datalist id="countries"></datalist><small>Type to search, or pick a quick option</small><em class="err"></em></label>
+          <div class="chips wide" id="chips" aria-label="Quick country picks"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="mono">02</span>Academic &amp; Digital Habits</legend>
+        <div class="fields">
+          <label class="f"><span>Academic level</span><select id="academic_level" name="academic_level"><option value="">Select</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select><small>Current level of study</small><em class="err"></em></label>
+          <label class="f"><span>Most used platform</span><select id="most_used_platform" name="most_used_platform"><option value="">Select</option></select><small>App used most often</small><em class="err"></em></label>
+          <label class="f"><span>Purpose of use</span><select id="purpose_of_use" name="purpose_of_use"><option value="">Select</option><option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option></select><small>Main reason for using it</small><em class="err"></em></label>
+          <label class="f"><span>Daily usage (hours)</span><input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="4.5"><small>0 to 24</small><em class="err"></em></label>
+          <label class="f"><span>Daily unlocks</span><input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="50"><small>Whole number, 0 or more</small><em class="err"></em></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="mono">03</span>Lifestyle &amp; Stress</legend>
+        <div class="fields three">
+          <label class="f"><span>Study hours</span><input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="5"><small>Per day</small><em class="err"></em></label>
+          <label class="f"><span>Physical activity (hours)</span><input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="1"><small>Per day</small><em class="err"></em></label>
+          <label class="f"><span>Sleep per night (hours)</span><input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="7"><small>0 to 24</small><em class="err"></em></label>
+        </div>
+        <div class="f stress">
+          <span id="stressLabel">Stress level</span>
+          <input type="hidden" id="stress_level" name="stress_level">
+          <div class="seg" role="radiogroup" aria-labelledby="stressLabel" id="seg">
+            <i class="thumb" id="thumb"></i>
+            <button type="button" role="radio" aria-checked="false" data-v="Low">Low</button>
+            <button type="button" role="radio" aria-checked="false" data-v="Medium">Medium</button>
+            <button type="button" role="radio" aria-checked="false" data-v="High">High</button>
+            <button type="button" role="radio" aria-checked="false" data-v="Very High">Very High</button>
+          </div>
+          <em class="err"></em>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+        <button type="submit" class="btn" id="submitBtn"><span class="spin"></span><span id="submitText">Predict score</span></button>
+      </div>
+    </form>
+
+    <aside class="panel card enter" id="result" style="--d:.2s" aria-live="polite">
+      <h2>Prediction</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 200 115" aria-hidden="true">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#A5D8FF"/></linearGradient></defs>
+          <path class="trk" d="M10 105 A90 90 0 0 1 190 105"/>
+          <path class="arc" id="arc" d="M10 105 A90 90 0 0 1 190 105"/>
+        </svg>
+        <div class="val"><b class="mono" id="scoreNum">--</b></div>
+      </div>
+
+      <div class="state" id="stIdle">
+        <p>Complete the form and select Predict score. Your result will appear here.</p>
+      </div>
+      <div class="state" id="stLoading" hidden>
+        <div class="dots"><i></i><i></i><i></i></div>
+        <p>Sending data to the model…</p>
+      </div>
+      <div class="state" id="stError" hidden>
+        <h3>Prediction failed</h3>
+        <p id="errMsg"></p>
+        <button type="button" class="btn ghost" id="retryBtn">Dismiss</button>
+      </div>
+      <div class="state" id="stResult" hidden>
+        <span class="chip mono" id="band">--</span>
+        <p id="bandText"></p>
+        <p class="note">This is an ML-generated score, not a clinical diagnosis.</p>
+        <button type="button" class="btn ghost" id="againBtn">Reset prediction</button>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
